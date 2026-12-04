@@ -84,7 +84,9 @@ class TxUtils(ABC):
         :param bool is_binary: whether the transaction comes from a binary block request.
         """
         assert miner_tx is not None
-        assert miner_tx.is_miner_tx is not None
+        assert miner_tx.is_miner_tx is True
+        assert miner_tx.hash is not None
+        assert len(miner_tx.hash) == 64
         assert miner_tx.version is not None
         assert miner_tx.version >= 0
         assert miner_tx.extra is not None
@@ -100,5 +102,12 @@ class TxUtils(ABC):
             assert miner_tx.num_confirmations is not None
             assert miner_tx.num_confirmations > 0
 
-        # TODO monero-cpp: can't call cls.test_tx() on miner txs. Neither JSON nor binary requests set their hash,
-        # `in_tx_pool`, `is_double_spend_seen` and `fee`, and they are not listed in `block.txs`
+        # The outputs of the miner tx of a block have no indexes, which neither the JSON nor the binary blocks give
+        ctx: TestContext = TestContext()
+        ctx.is_pruned = False
+        ctx.is_confirmed = True
+        ctx.is_miner_tx = True
+        ctx.from_get_tx_pool = False
+        ctx.from_binary_block = is_binary
+        ctx.has_output_indices = False
+        cls.test_tx(miner_tx, ctx)

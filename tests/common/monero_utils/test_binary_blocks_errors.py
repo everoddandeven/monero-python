@@ -18,6 +18,7 @@ GENESIS_TX: bytes = bytes.fromhex(
     "013c01ff0001ffffffffffff03029b2e4c0281c0b02e7c53291a94d1d0cbff8883f8024f5142ee494ffbbd08807121017767aafcde9be00dcfd098715ebcf7f410dae"
     "bc582fda69d24a28e9d0bc890d1"
 )
+GENESIS_TX_HASH: str = "c88ce9783b4f11190d7b9c17a69c1c52200f9faaee8e98dd07e6811175177139"
 GENESIS_BLOCK: bytes = bytes.fromhex("010000") + bytes(32) + bytes.fromhex("10270000") + GENESIS_TX + b"\x00"
 
 
@@ -45,6 +46,11 @@ class TestMoneroUtilsBinaryBlocksErrors(BaseTestClass):
         blocks: dict[str, list[str]] = json.loads(MoneroUtils.binary_blocks_to_json(_binary_blocks(GENESIS_BLOCK)))
         assert len(blocks["blocks"]) == 1
         assert json.loads(blocks["blocks"][0])["major_version"] == 1
+
+    # Can give the hash of the miner tx of a block, which the binary response does not have
+    def test_binary_blocks_to_json_has_the_miner_tx_hash(self) -> None:
+        blocks: dict[str, list[str]] = json.loads(MoneroUtils.binary_blocks_to_json(_binary_blocks(GENESIS_BLOCK)))
+        assert blocks["miner_tx_hashes"] == [GENESIS_TX_HASH]
 
     # Can raise an error for a block that is not one
     def test_binary_blocks_to_json_with_a_block_that_is_not_valid(self) -> None:

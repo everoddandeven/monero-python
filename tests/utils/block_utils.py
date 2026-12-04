@@ -96,7 +96,6 @@ class BlockUtils(ABC):
             assert header.difficulty_high is None
             assert header.cumulative_difficulty_low is None
             assert header.cumulative_difficulty_high is None
-            assert header.miner_tx_hash is None
             assert header.orphan_status is None
             assert header.reward is None
             assert header.weight is None
@@ -114,6 +113,12 @@ class BlockUtils(ABC):
         assert block.miner_tx is not None, "Expected block miner tx"
         TxUtils.test_miner_tx(block.miner_tx, ctx.from_binary_block is True)
         cls.test_block_header(block, ctx.header_is_full, False)
+
+        if ctx.from_binary_block is True:
+            assert block.miner_tx_hash is not None
+
+        if block.miner_tx_hash is not None:
+            assert block.miner_tx.hash == block.miner_tx_hash
 
         if ctx.has_hex:
             assert block.hex is not None

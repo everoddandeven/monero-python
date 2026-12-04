@@ -4,6 +4,8 @@ import logging
 
 import pytest
 from monero import (
+    MoneroBlock,
+    MoneroBlockHeader,
     MoneroDaemonRpc,
     MoneroDestination,
     MoneroSubmitTxResult,
@@ -49,6 +51,39 @@ class TestMoneroDaemonRpcTxs(BaseTestMoneroDaemonRpc):
         with pytest.raises(Exception) as exc_info:
             daemon.get_tx("invalid tx hash")
         assert str(exc_info.value) == "Invalid transaction hash"
+
+    # Can tell that a transaction fetched by hash is the miner tx of its block
+    @pytest.mark.skipif(Utils.TEST_NON_RELAYS is False, reason="TEST_NON_RELAYS disabled")
+    def test_get_miner_tx_by_hash(self, daemon: MoneroDaemonRpc) -> None:
+        last_header: MoneroBlockHeader = daemon.get_last_block_header()
+        assert last_header.height is not None
+        block: MoneroBlock = daemon.get_block_by_height(last_header.height)
+        assert block.miner_tx_hash is not None
+
+        tx: MoneroTx | None = daemon.get_tx(block.miner_tx_hash)
+        assert tx is not None
+        assert tx.hash == block.miner_tx_hash
+        assert tx.is_miner_tx is True
+        assert tx.is_confirmed is True
+        assert tx.block is not None
+        assert tx.block.height == last_header.height
+        ctx: TestContext = TestContext()
+        ctx.is_pruned = False
+        ctx.is_confirmed = True
+        ctx.from_get_tx_pool = False
+        TxUtils.test_tx(tx, ctx)
+
+        # a tx that is not the miner tx of a block is not told as one
+        tx_hashes: list[str] = DaemonUtils.get_confirmed_tx_hashes(daemon)
+        for tx_hash in tx_hashes:
+            other: MoneroTx | None = daemon.get_tx(tx_hash)
+            assert other is not None
+            assert other.is_miner_tx is False
+
+        # the same for a request of many
+        txs: list[MoneroTx] = daemon.get_txs([block.miner_tx_hash, *tx_hashes])
+        assert txs[0].is_miner_tx is True
+        assert all(tx.is_miner_tx is False for tx in txs[1:])
 
     # Can get transactions by hashes with and without pruning
     @pytest.mark.skipif(Utils.TEST_NON_RELAYS is False, reason="TEST_NON_RELAYS disabled")

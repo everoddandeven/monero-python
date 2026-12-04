@@ -129,7 +129,21 @@ class WalletTxsUtils(ABC):
         # scan txs
         scan_wallet.scan_txs(tx_hashes)
 
-        # TODO scanning txs causes merge problems reconciling 0 fee, is_miner_tx with test txs
+        # the scanned txs are the ones of the original wallet, miner txs among them: with no fee, and told as miner txs
+        expected: list[MoneroTxWallet] = sorted(wallet.get_txs(MoneroTxQuery(hashes=tx_hashes)), key=lambda tx: str(tx.hash))
+        scanned: list[MoneroTxWallet] = sorted(scan_wallet.get_txs(MoneroTxQuery(hashes=tx_hashes)), key=lambda tx: str(tx.hash))
+        assert len(scanned) == len(tx_hashes)
+        TxWalletUtils.test_txs_wallet(scanned, TxContext())
+        for expected_tx, scanned_tx in zip(expected, scanned):
+            assert scanned_tx.hash == expected_tx.hash
+            assert scanned_tx.is_miner_tx == expected_tx.is_miner_tx
+            assert scanned_tx.fee == expected_tx.fee
+            assert scanned_tx.is_confirmed == expected_tx.is_confirmed
+            assert scanned_tx.unlock_time == expected_tx.unlock_time
+            assert scanned_tx.block is not None and expected_tx.block is not None
+            assert scanned_tx.block.height == expected_tx.block.height
+            # not the transfers: a wallet that scans a tx it sent does not know which outputs it spent, so the tx has no outgoing transfer
+            # and its change is an incoming one
 
         # close wallet
         scan_wallet.close(False)

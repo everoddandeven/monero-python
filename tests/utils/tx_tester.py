@@ -48,13 +48,13 @@ class TxTester:
         assert self.tx.unlock_time >= 0
         assert self.tx.extra is not None
         assert len(self.tx.extra) > 0
-        GenUtils.test_unsigned_big_integer(self.tx.fee, True)
+        # a miner tx pays no fee
+        GenUtils.test_unsigned_big_integer(self.tx.fee, self.tx.is_miner_tx is not True)
 
         # test presence of output indices
         # TODO change this over to outputs only
         if self.tx.is_miner_tx is True:
-            # TODO how to get output indices for miner transactions?
-            assert len(self.tx.output_indices) == 0
+            # TODO monero-cpp: only the tx by hash has output indices, not the miner tx of a JSON or a binary block, and the context says so
             assert self.tx.fee == 0
             assert len(self.tx.inputs) == 0
             assert len(self.tx.signatures) == 0
@@ -75,7 +75,8 @@ class TxTester:
         if self.tx.is_confirmed is True:
             block: MoneroBlock | None = self.tx.block
             assert block is not None
-            assert self.tx in block.txs
+            # the miner tx of a block is not one of its txs
+            assert self.tx in block.txs or block.miner_tx is self.tx
             assert block.height is not None
             assert block.height > 0
             assert block.timestamp is not None

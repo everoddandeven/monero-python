@@ -1,0 +1,74 @@
+{
+ "genesis": {
+  "result": {
+   "blob": "010000000000000000000000000000000000000000000000000000000000000000000010270000013c01ff0001ffffffffffff03029b2e4c0281c0b02e7c53291a94d1d0cbff8883f8024f5142ee494ffbbd08807121017767aafcde9be00dcfd098715ebcf7f410daebc582fda69d24a28e9d0bc890d100",
+   "block_header": {
+    "block_size": 80,
+    "block_weight": 80,
+    "cumulative_difficulty": 1,
+    "cumulative_difficulty_top64": 0,
+    "depth": 2,
+    "difficulty": 1,
+    "difficulty_top64": 0,
+    "hash": "418015bb9ae982a1975da7d79277c2705727a56894ba0fb246adaabb1f4632e3",
+    "height": 0,
+    "long_term_weight": 80,
+    "major_version": 1,
+    "miner_tx_hash": "c88ce9783b4f11190d7b9c17a69c1c52200f9faaee8e98dd07e6811175177139",
+    "minor_version": 0,
+    "nonce": 10000,
+    "num_txes": 0,
+    "orphan_status": false,
+    "pow_hash": "",
+    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "reward": 17592186044415,
+    "timestamp": 0,
+    "wide_cumulative_difficulty": "0x1",
+    "wide_difficulty": "0x1"
+   },
+   "credits": 0,
+   "json": "{\n  \"major_version\": 1, \n  \"minor_version\": 0, \n  \"timestamp\": 0, \n  \"prev_id\": \"0000000000000000000000000000000000000000000000000000000000000000\", \n  \"nonce\": 10000, \n  \"miner_tx\": {\n    \"version\": 1, \n    \"unlock_time\": 60, \n    \"vin\": [ {\n        \"gen\": {\n          \"height\": 0\n        }\n      }\n    ], \n    \"vout\": [ {\n        \"amount\": 17592186044415, \n        \"target\": {\n          \"key\": \"9b2e4c0281c0b02e7c53291a94d1d0cbff8883f8024f5142ee494ffbbd088071\"\n        }\n      }\n    ], \n    \"extra\": [ 1, 119, 103, 170, 252, 222, 155, 224, 13, 207, 208, 152, 113, 94, 188, 247, 244, 16, 218, 235, 197, 130, 253, 166, 157, 36, 162, 142, 157, 11, 200, 144, 209\n    ], \n    \"signatures\": [ ]\n  }, \n  \"tx_hashes\": [ ]\n}",
+   "miner_tx_hash": "c88ce9783b4f11190d7b9c17a69c1c52200f9faaee8e98dd07e6811175177139",
+   "status": "OK",
+   "top_hash": "",
+   "untrusted": false
+  },
+  "miner_tx_hex": "013c01ff0001ffffffffffff03029b2e4c0281c0b02e7c53291a94d1d0cbff8883f8024f5142ee494ffbbd08807121017767aafcde9be00dcfd098715ebcf7f410daebc582fda69d24a28e9d0bc890d1"
+ },
+ "v2": {
+  "result": {
+   "blob": "1010b286c7d806418015bb9ae982a1975da7d79277c2705727a56894ba0fb246adaabb1f4632e306020000023d01ff0101808080f0ffff07031319069ff5876871a41d96f32ba66f70d734281b62bc34148e8289c9170fbff1b42401eacffb43251146639edc56c6531f59e0e90bb4b676825c035d1bb6dbee886c930201000000",
+   "block_header": {
+    "block_size": 85,
+    "block_weight": 85,
+    "cumulative_difficulty": 501,
+    "cumulative_difficulty_top64": 0,
+    "depth": 1,
+    "difficulty": 500,
+    "difficulty_top64": 0,
+    "hash": "7c3a73a0a573c508ca5eac84014a220bed95d4eee42e8898fc3d649017309ca2",
+    "height": 1,
+    "long_term_weight": 176470,
+    "major_version": 16,
+    "miner_tx_hash": "c3b444f568962da16c0f937da0aad285874e9979bf5ecbd7e6ccd95e239e8e8d",
+    "minor_version": 16,
+    "nonce": 518,
+    "num_txes": 0,
+    "orphan_status": false,
+    "pow_hash": "",
+    "prev_hash": "418015bb9ae982a1975da7d79277c2705727a56894ba0fb246adaabb1f4632e3",
+    "reward": 35184338534400,
+    "timestamp": 1796326194,
+    "wide_cumulative_difficulty": "0x1f5",
+    "wide_difficulty": "0x1f4"
+   },
+   "credits": 0,
+   "json": "{\n  \"major_version\": 16, \n  \"minor_version\": 16, \n  \"timestamp\": 1796326194, \n  \"prev_id\": \"418015bb9ae982a1975da7d79277c2705727a56894ba0fb246adaabb1f4632e3\", \n  \"nonce\": 518, \n  \"miner_tx\": {\n    \"version\": 2, \n    \"unlock_time\": 61, \n    \"vin\": [ {\n        \"gen\": {\n          \"height\": 1\n        }\n      }\n    ], \n    \"vout\": [ {\n        \"amount\": 35184338534400, \n        \"target\": {\n          \"tagged_key\": {\n            \"key\": \"1319069ff5876871a41d96f32ba66f70d734281b62bc34148e8289c9170fbff1\", \n            \"view_tag\": \"b4\"\n          }\n        }\n      }\n    ], \n    \"extra\": [ 1, 234, 207, 251, 67, 37, 17, 70, 99, 158, 220, 86, 198, 83, 31, 89, 224, 233, 11, 180, 182, 118, 130, 92, 3, 93, 27, 182, 219, 238, 136, 108, 147, 2, 1, 0\n    ], \n    \"rct_signatures\": {\n      \"type\": 0\n    }\n  }, \n  \"tx_hashes\": [ ]\n}",
+   "miner_tx_hash": "c3b444f568962da16c0f937da0aad285874e9979bf5ecbd7e6ccd95e239e8e8d",
+   "status": "OK",
+   "top_hash": "",
+   "untrusted": false
+  },
+  "miner_tx_hex": "023d01ff0101808080f0ffff07031319069ff5876871a41d96f32ba66f70d734281b62bc34148e8289c9170fbff1b42401eacffb43251146639edc56c6531f59e0e90bb4b676825c035d1bb6dbee886c9302010000"
+ }
+}

@@ -211,6 +211,21 @@ class TestMoneroDaemonRpcBlocks(BaseTestMoneroDaemonRpc):
 
         assert tx_found, "No transactions found to test"
 
+    # The miner tx of a binary block has the hash that the daemon gives to it in its JSON header
+    @pytest.mark.skipif(Utils.TEST_NON_RELAYS is False, reason="TEST_NON_RELAYS disabled")
+    def test_get_miner_tx_hash_binary(self, daemon: MoneroDaemonRpc) -> None:
+        height: int = daemon.get_height()
+        start_height: int = max(0, height - 10)
+        blocks: list[MoneroBlock] = daemon.get_blocks_by_range(start_height, height - 1)
+        assert len(blocks) > 0
+
+        for block in blocks:
+            assert block.height is not None
+            assert block.miner_tx is not None
+            expected: str | None = daemon.get_block_by_height(block.height).miner_tx_hash
+            assert expected is not None
+            assert block.miner_tx.hash == expected, f"Miner tx hash of block {block.height}"
+
     # Can get blocks by range in a single request
     @pytest.mark.skipif(Utils.TEST_NON_RELAYS is False, reason="TEST_NON_RELAYS disabled")
     def test_get_blocks_by_range(self, daemon: MoneroDaemonRpc) -> None:
